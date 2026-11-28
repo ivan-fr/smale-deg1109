@@ -1,6 +1,7 @@
 # A Machine-Certified Degree-1,109 Counterexample to Smale's Mean Value Conjecture
 
 [![Exact Smale Certification CI](https://github.com/ivan-fr/smale-deg1109/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan-fr/smale-deg1109/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24632539.svg)](https://doi.org/10.5281/zenodo.24632539)
 
 **Author:** Ivan Besevic (ESIEE-IT, France — `ivan.besevic@edu.esiee-it.fr`, ORCID: [`0009-0004-4124-1465`](https://orcid.org/0009-0004-4124-1465))
 
