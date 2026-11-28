@@ -449,7 +449,9 @@ enclosure in $75.82\text{ s}$.
 
 The complete Rust certifier, exact degree-$1{,}109$ polynomial, seed file,
 optimizer, figure generator, independent $600$-digit Python verifier, and
-automated GitHub Actions CI workflow are archived cleanly and reproduced via:
+automated GitHub Actions CI workflow (verified green on every commit) are
+publicly archived on Zenodo (\url{https://doi.org/10.5281/zenodo.24632539})
+and GitHub (\url{https://github.com/ivan-fr/smale-deg1109}), and reproduced via:
 \begin{verbatim}
 cargo run --release --bin certify_smale -- \
     data/champion_deg1109.gpoly data/champion_deg1109.seeds 6
