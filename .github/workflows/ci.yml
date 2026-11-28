@@ -1,0 +1,28 @@
+name: Exact Smale Certification CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build & Run Exact Rust Certifier (pandroots 0.31.0)
+        run: |
+          cargo build --release --bin certify_smale
+          GPOLY=$(ls data/champion_deg*.gpoly | head -n 1)
+          SEEDS=$(ls data/champion_deg*.seeds | head -n 1)
+          ./target/release/certify_smale "$GPOLY" "$SEEDS" 4
+
+      - name: Run Independent 600-digit Python Audit
+        run: |
+          python3 -m pip install --upgrade mpmath
+          GPOLY=$(ls data/champion_deg*.gpoly | head -n 1)
+          SEEDS=$(ls data/champion_deg*.seeds | head -n 1)
+          python3 verify_independent.py "$GPOLY" "$SEEDS" --dps 600
